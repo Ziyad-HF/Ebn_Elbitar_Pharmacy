@@ -1,72 +1,99 @@
 # Ebn-Elbitar Pharmacy Website
 
-This readme file provides an overview of the features included in the pharmacy website project. The project consists of two main applications: a shop application and a management system. Each application has specific features that cater to different user needs. 
+A Django web application for an online pharmacy, made of a customer-facing shop and an administrative management dashboard.
 
-## Shop Application Features
+## Overview
 
-The shop application is designed to provide an online platform for customers to browse and purchase pharmaceutical products. The following features are included:
+The project provides two applications that share one database. The shop lets customers browse and search pharmaceutical products and manage a shopping cart. The management system lets administrators maintain the product inventory, customers and orders. The data model is documented in an entity-relationship diagram (`ER Model.html`).
 
-1. **Product Catalog**: Display a comprehensive catalog of available pharmaceutical products, including detailed descriptions, images, and pricing information.
+## Key features
 
-2. **Search and Filtering**: Enable customers to search for specific products based on keywords, categories, or filters like price range, brand, or dosage form. This feature allows users to find relevant products quickly and easily.
+### Shop application
 
-3. **User Registration and Authentication**: Allow customers to create user accounts, providing access to personalized features such as order history, saved addresses, and wishlists. User authentication ensures secure transactions and protects sensitive information.
+1. **Product catalog**: products with descriptions, images and prices, browsable by category (prescription medications, non-prescription medications, beauty & cosmetics, medical supplies, baby and childcare products).
+2. **Search**: keyword search over product names.
+3. **User registration and authentication**: customers create accounts and log in; passwords are stored hashed.
+4. **Shopping cart**: customers add products to a cart and review its contents.
 
-4. **Shopping Cart**: Enable customers to add products to their cart, review cart contents, update quantities, and proceed to checkout. This feature provides a seamless shopping experience and facilitates order management.
+Planned, not yet implemented: order placement and tracking, payment gateway integration, promotions and discounts, and customer support channels.
 
-### Coming features
+### Management system
 
-5. **Order Placement and Tracking**: Allow customers to place orders, specify delivery addresses, and select preferred shipping methods. Once an order is placed, users can track its status and receive notifications regarding order updates.
+1. **Product inventory management**: add, edit and view products, including stock quantity, supplier, manufacture and expiry dates.
+2. **Order management**: a central view of customer orders and their status (pending, processing, shipped, delivered).
+3. **Customer management**: view and manage customer accounts and contact details.
+4. **Supplier information**: each product records its supplier and supply date.
 
-6. **Payment Gateway Integration**: Integrate with popular payment gateways to facilitate secure and convenient online transactions. 
-Provide multiple payment options such as credit cards, debit cards, and digital wallets to enhance flexibility for customers.
+Planned, not yet implemented: analytics and reporting, staff management with roles and permissions, system settings, and automated data backup.
 
+## Tech stack
 
-7. **Promotions and Discounts**: Support promotional offers, discount codes, and special deals. This feature encourages customer engagement, boosts sales, and improves customer satisfaction.
+- Python and Django (the migrations were generated with Django 4.2.2)
+- SQLite (default database in `settings.py`)
+- Pillow (product image uploads)
+- django-bootstrap-v5 and Bootstrap (front end), HTML, CSS and JavaScript
 
-8. **Customer Support**: Offer customer support channels, such as live chat, email, or a dedicated support ticket system, to address customer inquiries, concerns, and provide assistance when needed.
+## Repository structure
 
-## Management System Features
+```
+manage.py              Django entry point
+zoma_project/          Project settings, root URLs, static assets (css, js, images, Bootstrap)
+store/                 Customer-facing shop views and URLs
+managment/             Data models (Product, User, Cart, Customers, Order) and migrations
+dashboard/             Administrator dashboard views and URLs
+login/                 Login/registration views
+templates/             HTML templates for the shop, dashboard and login pages
+media/                 Uploaded product images
+ER Model.html          Entity-relationship diagram
+requirements.txt       Python dependencies
+```
 
-The management system application focuses on facilitating administrative tasks and ensuring smooth operations within the pharmacy. The following features are included:
+## Installation
 
-1. **Product Inventory Management**: Allow administrators to manage the pharmacy's product inventory, including adding new products, updating stock quantities, and setting reorder levels. This feature ensures accurate stock management and prevents inventory shortages.
+1. Clone this repository.
+2. Create and activate a virtual environment, for example:
+   ```
+   python -m venv pharmacy
+   pharmacy\Scripts\activate        # Windows
+   source pharmacy/bin/activate     # Linux / macOS
+   ```
+3. Install the dependencies:
+   ```
+   pip install -r requirements.txt
+   ```
+   This is equivalent to `pip install django pillow django-bootstrap-v5`.
+4. Apply the database migrations and collect static files:
+   ```
+   python manage.py makemigrations
+   python manage.py migrate
+   python manage.py collectstatic
+   ```
 
-2. **Order Management**: Provide a centralized interface for administrators to view and manage customer orders. This includes order processing, updating order statuses, generating invoices, and managing returns or refunds.
+## Usage
 
-3. **Customer Management**: Enable administrators to manage customer information, including user accounts, contact details, order history, and customer preferences. This feature supports personalized customer service and improves overall customer experience.
+Start the development server:
 
-4. **Supplier Management**: Allow administrators to manage supplier information, track supplier orders, and maintain effective communication with suppliers. This feature helps ensure a steady supply of pharmaceutical products.
+```
+python manage.py runserver
+```
 
-### Coming features
+Open the printed address in a browser. URL routes (from `zoma_project/urls.py`):
 
-5. **Analytics and Reporting**: Provide comprehensive analytics and reporting features, such as sales reports, inventory reports, and customer insights. These insights aid in making data-driven decisions, identifying trends, and improving business performance.
+| Path | Purpose |
+| --- | --- |
+| `/` | Shop home page |
+| `/admin/` | Management system (dashboard login) |
+| `/login/` | Customer login and registration |
+| `/dj-admin/` | Standard Django admin site |
 
-6. **Staff Management**: Allow administrators to manage staff accounts and roles within the pharmacy. This feature includes user authentication, access control, and assigning appropriate permissions to different staff members.
+## Data
 
-7. **System Settings and Configuration**: Provide an interface for administrators to configure system settings, such as tax rates, shipping options, currency preferences, and other customizable parameters. This feature allows tailoring the system to the specific needs of the pharmacy.
+The repository includes a sample SQLite database (`db.sqlite3`), uploaded product images under `media/`, and static images under `zoma_project/static/image/`. No external dataset is used.
 
-8. **Data Backup and Security**: Implement regular data backups and robust security measures to protect sensitive information, maintain data integrity, and ensure compliance with privacy regulations.
+## Team / credits
 
-## Conclusion
+- Zoz-HF (author of the commit history).
 
-The pharmacy website project encompasses both the shop application, catering to customer needs, and the management system, facilitating administrative tasks. These applications work together to create a seamless and efficient online pharmacy experience for customers while providing essential tools for managing the pharmacy's operations.
+## Contact
 
-
-## Steps to work this project
-
-1. download this repo in your local pc 
-2. create empty folder "any name" in any place in your pc and keep its path
-3. run cmd and type "cd new-folder-path"
-4. type "python -m venv pharmacy"
-5. type "cd pharmacy/Scripts"
-6. type activate
-7. type "cd.."
-8. put the downloaded repo in pharmacy folder
-9. type "pip install django"
-10. type "pip install pillow"
-11. type "cd zoma_project"
-12. type "code ."
-13. it will open vs code and in its terminal type "pip install django-bootstrap-v5" then "py manage.py makemigrations" then "py manage.py migrate" then "py manage.py collectstatic" and finally "py manage.py runserver"
-14. copy the output link and type it in your browser : its our home page of shop application
-15. type "the copied link/admin" and it will open the managment system
+LinkedIn: https://www.linkedin.com/in/ziyad-el-fayoumy
