@@ -16,3 +16,6 @@ staticfiles/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local database (created by manage.py migrate)
+db.sqlite3

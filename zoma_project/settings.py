@@ -20,10 +20,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-0p$8#0%fq-=zy94i#x9cnw!yfcwh6h3f^_%iikb4=1$v$y4bf#'
+# Read from the environment; the fallback is for local development only.
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'django-insecure-local-dev-only-change-me')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = []
 
@@ -84,7 +85,7 @@ WSGI_APPLICATION = 'zoma_project.wsgi.application'
 #         'ENGINE': 'django.db.backends.mysql',  
 #         'NAME': 'zoma_pharmacy',  
 #         'USER': 'root', 
-#         'PASSWORD': 'amgadAMG!@(129#',  
+#         'PASSWORD': os.environ.get('MYSQL_PASSWORD', ''),  
 #         'HOST': '127.0.0.1',  
 #         'PORT': '3306',  
 #         'OPTIONS': {  

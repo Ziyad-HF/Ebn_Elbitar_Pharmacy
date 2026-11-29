@@ -62,11 +62,20 @@ requirements.txt       Python dependencies
    pip install -r requirements.txt
    ```
    This is equivalent to `pip install django pillow django-bootstrap-v5`.
-4. Apply the database migrations and collect static files:
+4. (Optional) Set environment variables. Without them the app runs with local development defaults:
+   ```
+   DJANGO_SECRET_KEY=<any long random string>
+   DJANGO_DEBUG=True            # set to False outside local development
+   ```
+5. Apply the database migrations and collect static files:
    ```
    python manage.py makemigrations
    python manage.py migrate
    python manage.py collectstatic
+   ```
+6. Create an account for the management system and Django admin:
+   ```
+   python manage.py createsuperuser
    ```
 
 ## Usage
@@ -88,7 +97,7 @@ Open the printed address in a browser. URL routes (from `zoma_project/urls.py`):
 
 ## Data
 
-The repository includes a sample SQLite database (`db.sqlite3`), uploaded product images under `media/`, and static images under `zoma_project/static/image/`. No external dataset is used.
+The SQLite database (`db.sqlite3`) is created locally by `python manage.py migrate` and is not committed. The repository includes uploaded product images under `media/`, and static images under `zoma_project/static/image/`. No external dataset is used.
 
 ## Team / credits
 
